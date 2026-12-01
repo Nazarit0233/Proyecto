@@ -140,8 +140,8 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 1. **Clonar el repositorio**
 
    ```bash
-   git clone https://github.com/<tu-usuario>/<nombre-del-repositorio>.git
-   cd <nombre-del-repositorio>
+   git clone https://github.com/Nazarit0233/Proyecto.git
+   cd Proyecto
    ```
 
 2. **Iniciar un servidor local.** Es necesario porque `productos.html` carga `data/productos.json` con `fetch`, y los navegadores bloquean esa petición si el archivo se abre directo con `file://`.
