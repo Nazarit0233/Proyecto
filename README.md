@@ -76,7 +76,7 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 |---|---|
 | Nombre y apellidos | Solo letras, máximo 20 caracteres |
 | Correo | Formato de correo válido |
-| Teléfono | Solo números |
+| Teléfono | Solo números, de 7 a 10 dígitos |
 | Todos los campos | Obligatorios |
 
 ### 3.2 Proyectos (`productos.html`)
@@ -108,21 +108,22 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 | **Contacto (JS)** | `js/contacto.js` valida cada campo con eventos y expresiones regulares, muestra errores bajo el campo y el mensaje de agradecimiento |
 | **Catálogo (JS)** | `js/productos.js` carga los productos desde `data/productos.json` con una **Promesa** (`fetch`), pinta las tarjetas, filtra el arreglo, pagina de 10 en 10 y carga el detalle en el sidebar |
 | **Propuesta de valor (JS)** | `js/valor.js` usa un objeto con los datos por edad y un arreglo con los ítems del checklist, y actualiza el DOM con eventos de selector y casillas |
-| **Datos** | `data/productos.json` con más de 25 productos, cada uno con 8 atributos |
+| **Datos** | `data/productos.json` con 28 productos (6 categorías), cada uno con 8 atributos; el 8.º atributo del detalle combina `stock` y `marca` |
 
 ### Modelo de datos de un producto
 
 ```json
 {
   "id": 1,
-  "imagen": "img/bloques-madera.jpg",
+  "imagen": "img/bloques-madera.svg",
   "nombre": "Bloques de madera",
   "categoria": "Didácticos",
   "precio": 45000,
   "edad": "1-3 años",
   "descripcion": "Set de 50 piezas de colores.",
   "material": "Madera certificada",
-  "stock": 12
+  "stock": 12,
+  "marca": "Madera Viva"
 }
 ```
 
@@ -174,10 +175,10 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 │   └── valor.js            Guía por edad y checklist
 ├── data/
 │   └── productos.json
-├── img/
+├── img/                    Ilustraciones de productos, perfil y avatares (SVG)
 ├── docs/
 │   └── maquetacion.pdf     Maquetación de todas las vistas
-└── README.md
+└── Readme.md
 ```
 
 ---
@@ -186,7 +187,12 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 
 - [x] Maquetación de todas las vistas (`docs/maquetacion.pdf`)
 - [x] README
-- [ ] Home y formulario de contacto
-- [ ] Vista de proyectos con filtros, paginación y sidebar
-- [ ] Vista de propuesta de valor
+- [x] Home y formulario de contacto
+- [x] Vista de proyectos con filtros, paginación y sidebar
+- [x] Vista de propuesta de valor
 - [ ] Presentación final
+
+### Notas
+
+- Los productos, los testimonios y las imágenes son datos de ejemplo para la demostración.
+- El formulario de contacto valida los datos y muestra el mensaje de agradecimiento, pero no envía un correo real porque el sitio es estático.
