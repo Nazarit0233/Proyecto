@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de juguetes | MiniMundo</title>
+  <meta name="description" content="Catálogo de juguetes y productos para guarderías con filtros por categoría y precio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="MiniMundo, ir al inicio">
+        <span class="brand__logo" aria-hidden="true">M</span>
+        <span>MiniMundo</span>
+      </a>
+      <nav class="navbar" aria-label="Navegación principal">
+        <ul class="navbar__list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html" aria-current="page">Proyectos</a></li>
+          <li><a href="valor.html">Propuesta de valor</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="section">
+    <div class="container">
+
+      <div class="section__intro">
+        <h1>Catálogo de juguetes para guarderías</h1>
+        <p>Filtra por categoría o precio y abre el detalle de cada juguete.</p>
+      </div>
+
+      <!-- Filtros: categoría (selector) y precio máximo (campo libre) -->
+      <form id="form-filtros" class="filtros" novalidate aria-label="Filtros del catálogo">
+        <div class="campo">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="Todas">Todas</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-precio">Precio máximo ($)</label>
+          <input id="filtro-precio" name="precio" type="text" inputmode="numeric" maxlength="7"
+                 placeholder="Ej. 50000" autocomplete="off">
+        </div>
+        <div class="filtros__acciones">
+          <button type="submit" class="btn btn--primary">Filtrar</button>
+          <button type="button" id="limpiar-filtros" class="btn btn--outline">Limpiar filtros</button>
+        </div>
+      </form>
+
+      <p id="resumen" class="catalogo__resumen" aria-live="polite"></p>
+
+      <!-- Lista de productos (tarjetas) -->
+      <section id="lista" class="grid-productos" aria-label="Lista de juguetes">
+        <p class="mensaje-vacio">Cargando juguetes...</p>
+      </section>
+
+      <!-- Paginación -->
+      <nav id="paginacion" class="paginacion" aria-label="Paginación del catálogo"></nav>
+
+    </div>
+  </main>
+
+  <!-- Sidebar con el detalle del producto seleccionado -->
+  <div id="overlay" class="overlay"></div>
+  <aside id="detalle" class="sidebar" role="dialog" aria-modal="true" aria-labelledby="detalle-titulo" aria-hidden="true">
+    <div class="sidebar__cabecera">
+      <h2 id="detalle-titulo">Detalle del producto</h2>
+      <button type="button" id="detalle-cerrar" class="sidebar__cerrar" aria-label="Cerrar detalle">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div id="detalle-contenido" class="sidebar__cuerpo"></div>
+    <div class="sidebar__pie">
+      <button type="button" id="detalle-cerrar-pie" class="btn btn--secondary">Cerrar</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__marca">MiniMundo</p>
+        <p>Juguetes para guarderías. Catálogo, guía por edades y asesoría para equipar espacios de primera infancia.</p>
+      </div>
+      <nav aria-label="Enlaces rápidos">
+        <p class="site-footer__titulo">Enlaces rápidos</p>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Proyectos</a></li>
+          <li><a href="valor.html">Propuesta de valor</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="site-footer__titulo">Contacto</p>
+        <p><a href="mailto:contacto@minimundo.co">contacto@minimundo.co</a></p>
+      </div>
+    </div>
+    <div class="container">
+      <p class="site-footer__copy">© 2026 Santiago Nazarit</p>
+    </div>
+  </footer>
+
+  <script src="js/productos.js" defer></script>
+</body>
+</html>

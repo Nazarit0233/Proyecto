@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de juguetes seguros por edad | MiniMundo</title>
+  <meta name="description" content="Qué buscar y qué evitar al elegir juguetes según la edad, y un checklist con presupuesto para equipar una guardería.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="MiniMundo, ir al inicio">
+        <span class="brand__logo" aria-hidden="true">M</span>
+        <span>MiniMundo</span>
+      </a>
+      <nav class="navbar" aria-label="Navegación principal">
+        <ul class="navbar__list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Proyectos</a></li>
+          <li><a href="valor.html" aria-current="page">Propuesta de valor</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- Sección principal: guía por edad -->
+    <section class="section" id="guia" aria-labelledby="titulo-pagina">
+      <div class="container">
+        <div class="section__intro">
+          <h1 id="titulo-pagina">Guía de juguetes seguros por edad</h1>
+          <p>Elige la edad del niño y mira qué buscar, qué evitar y qué juguetes encajan mejor.</p>
+        </div>
+
+        <div class="guia__controles">
+          <div class="campo">
+            <label for="edad">Edad del niño</label>
+            <select id="edad" name="edad">
+              <option value="">Selecciona una edad</option>
+            </select>
+          </div>
+          <button type="button" id="ver-recomendaciones" class="btn btn--primary">Ver recomendaciones</button>
+        </div>
+
+        <p id="guia-vacio" class="guia__vacio">Selecciona una edad para ver las recomendaciones.</p>
+        <div id="guia-resultado" class="grid-tres guia__resultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Sección secundaria: checklist con presupuesto -->
+    <section class="section section--blanca" id="checklist" aria-labelledby="titulo-checklist">
+      <div class="container">
+        <div class="section__intro">
+          <h2 id="titulo-checklist">Checklist para equipar una guardería</h2>
+          <p>Marca los juguetes que necesitas y revisa el presupuesto estimado.</p>
+        </div>
+
+        <fieldset class="checklist" id="lista-checklist">
+          <legend>Juguetes para el aula</legend>
+        </fieldset>
+
+        <div class="presupuesto">
+          <div>
+            <span>Presupuesto estimado</span>
+            <output id="total" class="presupuesto__total" for="lista-checklist" aria-live="polite">$0</output>
+            <span id="cantidad-items">Ningún juguete seleccionado</span>
+          </div>
+          <button type="button" id="calcular-total" class="btn btn--secondary">Calcular total</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="site-footer__marca">MiniMundo</p>
+        <p>Juguetes para guarderías. Catálogo, guía por edades y asesoría para equipar espacios de primera infancia.</p>
+      </div>
+      <nav aria-label="Enlaces rápidos">
+        <p class="site-footer__titulo">Enlaces rápidos</p>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Proyectos</a></li>
+          <li><a href="valor.html">Propuesta de valor</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="site-footer__titulo">Contacto</p>
+        <p><a href="mailto:contacto@minimundo.co">contacto@minimundo.co</a></p>
+      </div>
+    </div>
+    <div class="container">
+      <p class="site-footer__copy">© 2026 Santiago Nazarit</p>
+    </div>
+  </footer>
+
+  <script src="js/valor.js" defer></script>
+</body>
+</html>
