@@ -178,7 +178,7 @@
           <h2 id="titulo-testimonios">Testimonios</h2>
           <p>Lo que dicen quienes ya equiparon sus aulas con juguetes de MiniMundo.</p>
         </div>
-        <ul class="testimonios" aria-labelledby="titulo-testimonios">
+        <ul class="testimonios" id="lista-testimonios" aria-labelledby="titulo-testimonios">
           <li>
             <figure class="testimonio">
               <blockquote>
@@ -235,6 +235,41 @@
             </figure>
           </li>
         </ul>
+
+        <!-- Formulario para agregar un testimonio (se guarda en localStorage) -->
+        <div class="card testimonio-nuevo">
+          <h3 id="titulo-nuevo-testimonio">Deja tu testimonio</h3>
+          <p>Tu comentario se guarda en este navegador y reemplaza a uno de los testimonios de ejemplo.</p>
+          <form id="form-testimonio" novalidate aria-labelledby="titulo-nuevo-testimonio">
+            <div class="form__fila">
+              <div class="campo">
+                <label for="testimonio-nombre">Nombre</label>
+                <input id="testimonio-nombre" name="nombre" type="text" maxlength="20" autocomplete="given-name"
+                       placeholder="Ej. Laura" required aria-describedby="error-testimonio-nombre">
+                <span id="error-testimonio-nombre" class="campo__error" aria-live="polite"></span>
+              </div>
+              <div class="campo">
+                <label for="testimonio-cargo">Cargo o guardería (opcional)</label>
+                <input id="testimonio-cargo" name="cargo" type="text" maxlength="40"
+                       placeholder="Ej. Directora, Jardín Los Pequeños" aria-describedby="error-testimonio-cargo">
+                <span id="error-testimonio-cargo" class="campo__error" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="testimonio-comentario">Comentario</label>
+              <textarea id="testimonio-comentario" name="comentario" rows="3" maxlength="200"
+                        placeholder="Cuéntanos tu experiencia..." required
+                        aria-describedby="ayuda-testimonio-comentario error-testimonio-comentario"></textarea>
+              <span id="ayuda-testimonio-comentario" class="campo__ayuda">Entre 10 y 200 caracteres</span>
+              <span id="error-testimonio-comentario" class="campo__error" aria-live="polite"></span>
+            </div>
+            <div class="testimonio-nuevo__acciones">
+              <button type="submit" class="btn btn--primary">Publicar testimonio</button>
+              <button type="button" id="restablecer-testimonios" class="btn btn--outline" hidden>Restablecer ejemplos</button>
+            </div>
+            <p id="estado-testimonio" class="testimonio-nuevo__estado" role="status"></p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -266,5 +301,6 @@
   </footer>
 
   <script src="js/contacto.js" defer></script>
+  <script src="js/testimonios.js" defer></script>
 </body>
 </html>
