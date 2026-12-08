@@ -84,6 +84,18 @@ const itemsChecklist = [
   { id: 'instrumentos', nombre: 'Instrumentos musicales', precio: 52000 },
 ];
 
+// Productos cargados desde el catálogo cuando el usuario solicita recomendaciones.
+let productosDisponibles = [];
+let productosYaCargados = false;
+
+// Rangos de edad expresados en meses para poder compararlos con el catálogo.
+const rangosEdad = {
+  '0-12m': { minimo: 0, maximo: 12 },
+  '1-3': { minimo: 12, maximo: 36 },
+  '3-5': { minimo: 36, maximo: 60 },
+  '5-8': { minimo: 60, maximo: 96 },
+};
+
 /* ---------- Utilidades ---------- */
 
 function crear(etiqueta, clase, texto) {
@@ -125,23 +137,135 @@ function crearBloque(titulo, clase, elementos) {
   return bloque;
 }
 
-function mostrarGuia() {
+// Convierte edades como "6-18 meses" o "1-3 años" a meses.
+function convertirEdadAMeses(texto) {
+  const coincidencia = texto.toLowerCase().match(/(\d+)\s*-\s*(\d+)\s*(meses?|años?)/);
+  if (!coincidencia) return null;
+
+  const factor = coincidencia[3].startsWith('año') ? 12 : 1;
+  return {
+    minimo: Number(coincidencia[1]) * factor,
+    maximo: Number(coincidencia[2]) * factor,
+  };
+}
+
+function buscarProductosPorEdad(clave) {
+  const rangoSeleccionado = rangosEdad[clave];
+  return productosDisponibles.filter((producto) => {
+    const rangoProducto = convertirEdadAMeses(producto.edad);
+    if (!rangoProducto) return false;
+
+    // Se recomienda el juguete si su rango de uso se cruza con la edad elegida.
+    return rangoProducto.minimo < rangoSeleccionado.maximo &&
+           rangoProducto.maximo > rangoSeleccionado.minimo;
+  });
+}
+
+function crearTarjetaRecomendada(producto) {
+  const tarjeta = crear('article', 'producto');
+
+  const imagen = crear('img', 'producto__imagen');
+  imagen.src = producto.imagen;
+  imagen.alt = `Imagen de ${producto.nombre}`;
+  imagen.loading = 'lazy';
+  imagen.width = 400;
+  imagen.height = 300;
+
+  const cuerpo = crear('div', 'producto__cuerpo');
+  cuerpo.appendChild(crear('h3', 'producto__nombre', producto.nombre));
+  cuerpo.appendChild(crear('span', 'etiqueta', producto.categoria));
+  cuerpo.appendChild(crear('p', 'producto__precio', formatearPrecio(producto.precio)));
+  cuerpo.appendChild(crear('p', 'producto__edad', `Edad recomendada: ${producto.edad}`));
+  cuerpo.appendChild(crear('p', '', producto.descripcion));
+
+  tarjeta.appendChild(imagen);
+  tarjeta.appendChild(cuerpo);
+  return tarjeta;
+}
+
+function mostrarProductosRecomendados(clave) {
+  const seccion = document.getElementById('guia-productos');
+  const lista = document.getElementById('guia-productos-lista');
+  const productos = buscarProductosPorEdad(clave);
+
+  lista.replaceChildren();
+  seccion.hidden = false;
+
+  if (productos.length === 0) {
+    lista.appendChild(crear('p', 'mensaje-vacio',
+      'No encontramos productos para este rango de edad.'));
+    return;
+  }
+
+  productos.forEach((producto) => {
+    lista.appendChild(crearTarjetaRecomendada(producto));
+  });
+}
+
+async function mostrarGuia() {
   const clave = document.getElementById('edad').value;
   const resultado = document.getElementById('guia-resultado');
   const vacio = document.getElementById('guia-vacio');
-
-  resultado.replaceChildren();
+  const seccionProductos = document.getElementById('guia-productos');
+  const listaProductos = document.getElementById('guia-productos-lista');
+  const boton = document.getElementById('ver-recomendaciones');
 
   if (clave === '' || !guiaPorEdad[clave]) {
+    vacio.textContent = 'Selecciona una edad antes de ver las recomendaciones.';
     vacio.hidden = false;
     return;
   }
 
-  const datos = guiaPorEdad[clave];
-  vacio.hidden = true;
-  resultado.appendChild(crearBloque('Qué buscar', 'buscar', datos.buscar));
-  resultado.appendChild(crearBloque('Qué evitar', 'evitar', datos.evitar));
-  resultado.appendChild(crearBloque('Ejemplos', 'ejemplos', datos.ejemplos));
+  resultado.replaceChildren();
+  listaProductos.replaceChildren();
+  seccionProductos.hidden = true;
+  vacio.textContent = 'Estamos buscando los juguetes adecuados para esta edad...';
+  vacio.hidden = false;
+  boton.disabled = true;
+  boton.textContent = 'Cargando...';
+
+  try {
+    // El archivo del catálogo se consulta la primera vez que se pulsa el botón.
+    // Después se reutilizan los datos guardados para evitar solicitudes repetidas.
+    if (!productosYaCargados) {
+      const respuesta = await fetch('data/productos.json');
+      if (!respuesta.ok) {
+        throw new Error(`Error HTTP ${respuesta.status}`);
+      }
+      productosDisponibles = await respuesta.json();
+      productosYaCargados = true;
+    }
+
+    const datos = guiaPorEdad[clave];
+    resultado.appendChild(crearBloque('Qué buscar', 'buscar', datos.buscar));
+    resultado.appendChild(crearBloque('Qué evitar', 'evitar', datos.evitar));
+    mostrarProductosRecomendados(clave);
+    vacio.hidden = true;
+  } catch (error) {
+    console.error('No fue posible cargar los productos:', error);
+    vacio.textContent = 'No se pudieron cargar los productos. Abre el proyecto mediante Live Server o un servidor local y vuelve a intentarlo.';
+    vacio.hidden = false;
+  } finally {
+    boton.disabled = false;
+    boton.textContent = 'Ver recomendaciones';
+  }
+}
+
+// Al cambiar la edad no se consulta el catálogo todavía.
+// Se espera a que el usuario presione el botón de recomendaciones.
+function limpiarRecomendacionesPorCambio() {
+  const resultado = document.getElementById('guia-resultado');
+  const productos = document.getElementById('guia-productos');
+  const vacio = document.getElementById('guia-vacio');
+  const clave = document.getElementById('edad').value;
+
+  resultado.replaceChildren();
+  document.getElementById('guia-productos-lista').replaceChildren();
+  productos.hidden = true;
+  vacio.textContent = clave
+    ? 'Presiona «Ver recomendaciones» para consultar los juguetes adecuados para esta edad.'
+    : 'Selecciona una edad para ver las recomendaciones.';
+  vacio.hidden = false;
 }
 
 /* ---------- Sección secundaria: checklist y presupuesto ---------- */
@@ -200,8 +324,12 @@ function iniciarValor() {
   pintarChecklist();
   calcularTotal();
 
-  document.getElementById('edad').addEventListener('change', mostrarGuia);
-  document.getElementById('ver-recomendaciones').addEventListener('click', mostrarGuia);
+  const selector = document.getElementById('edad');
+  const boton = document.getElementById('ver-recomendaciones');
+
+  // Cambiar el selector no muestra recomendaciones; el usuario debe pulsar el botón.
+  boton.addEventListener('click', mostrarGuia);
+  selector.addEventListener('change', limpiarRecomendacionesPorCambio);
   document.getElementById('calcular-total').addEventListener('click', calcularTotal);
 }
 

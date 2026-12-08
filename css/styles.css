@@ -524,6 +524,7 @@ a {
   font-weight: 700;
 }
 
+
 /* 11. Footer ------------------------------------------------------------------------------- */
 .site-footer {
   padding: 2.5rem 0 1.5rem;
@@ -828,6 +829,20 @@ a {
 
 .guia__resultado:empty {
   display: none;
+}
+
+.guia__productos {
+  margin-top: 2rem;
+}
+
+.guia__productos h2 {
+  margin-bottom: 1rem;
+}
+
+.guia__productos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
 }
 
 .guia__vacio {
