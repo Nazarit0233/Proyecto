@@ -4,7 +4,7 @@ Proyecto Final de **Desarrollo de aplicaciones web** · Institución Universitar
 Línea de desarrollo **3.14: Juguetes o productos para guarderías**
 
 **Autor:** Santiago Nazarit Viera
-**Entrega:** Avance 1 del proyecto final
+**Entrega:** Proyecto final · Repositorio: <https://github.com/Nazarit0233/Proyecto>
 
 ---
 
@@ -69,6 +69,7 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 - Campos: nombre, apellidos, correo, teléfono y descripción del proyecto (`textarea`).
 - Botón de enviar.
 - Mensaje de agradecimiento al diligenciar el formulario.
+- Cada mensaje válido se guarda en el navegador con `localStorage` (arreglo de objetos con nombre, apellidos, correo, teléfono, descripción y fecha).
 - Mínimo 5 testimonios.
 - Validaciones:
 
@@ -105,7 +106,7 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 |---|---|
 | **Estructura (HTML)** | Etiquetas semánticas, formularios con `label` asociados a cada campo, tablas y listas donde corresponde |
 | **Estilos (CSS)** | Archivo `css/styles.css` aparte, estilos por clases reutilizables (`.btn`, `.card`, `.section`), modelo de caja, Flexbox para barras y botones, Grid para tarjetas y paginación |
-| **Contacto (JS)** | `js/contacto.js` valida cada campo con eventos y expresiones regulares, muestra errores bajo el campo y el mensaje de agradecimiento |
+| **Contacto (JS)** | `js/contacto.js` valida cada campo con eventos y expresiones regulares, muestra errores bajo el campo, guarda cada mensaje válido en `localStorage` y muestra el mensaje de agradecimiento |
 | **Catálogo (JS)** | `js/productos.js` carga los productos desde `data/productos.json` con una **Promesa** (`fetch`), pinta las tarjetas, filtra el arreglo, pagina de 10 en 10 y carga el detalle en el sidebar |
 | **Propuesta de valor (JS)** | `js/valor.js` usa un objeto con los datos por edad y un arreglo con los ítems del checklist, y actualiza el DOM con eventos de selector y casillas |
 | **Datos** | `data/productos.json` con 28 productos (6 categorías), cada uno con 8 atributos; el 8.º atributo del detalle combina `stock` y `marca` |
@@ -158,6 +159,10 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 
 4. **Navegar** con la barra superior entre *Inicio*, *Proyectos*, *Propuesta de valor* y *Contacto*.
 
+5. **Ver los mensajes guardados** del formulario: en el navegador abrir las herramientas de desarrollo (`F12`), pestaña *Application* (o *Almacenamiento*), *Local Storage*, clave `minimundo_mensajes`.
+
+También se puede publicar con **GitHub Pages** (*Settings → Pages → Deploy from a branch*), que sirve los archivos por HTTP y permite que el catálogo cargue sin servidor local.
+
 ---
 
 ## 6. Estructura del repositorio
@@ -177,7 +182,8 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 │   └── productos.json
 ├── img/                    Ilustraciones de productos, perfil y avatares (SVG)
 ├── docs/
-│   └── maquetacion.pdf     Maquetación de todas las vistas
+│   ├── maquetacion.pdf     Maquetación de todas las vistas
+│   └── presentacion.pdf    Presentación final del proyecto
 └── Readme.md
 ```
 
@@ -190,9 +196,27 @@ El sitio tiene tres vistas, enlazadas desde la barra de navegación.
 - [x] Home y formulario de contacto
 - [x] Vista de proyectos con filtros, paginación y sidebar
 - [x] Vista de propuesta de valor
-- [ ] Presentación final
+- [x] Guardado de mensajes del formulario con `localStorage`
+- [x] Presentación final (`docs/presentacion.pdf`)
 
 ### Notas
 
 - Los productos, los testimonios y las imágenes son datos de ejemplo para la demostración.
-- El formulario de contacto valida los datos y muestra el mensaje de agradecimiento, pero no envía un correo real porque el sitio es estático.
+- El formulario de contacto valida los datos, guarda el mensaje en el `localStorage` del navegador y muestra el mensaje de agradecimiento, pero no envía un correo real porque el sitio es estático. Los datos guardados solo se ven en el navegador donde se escribieron.
+
+---
+
+## 8. Cambios de la última semana
+
+| Área | Cambio |
+|---|---|
+| **Maquetación** | Se terminó `docs/maquetacion.pdf` con la línea de diseño, el mapa de navegación y las 3 vistas |
+| **Estilos** | `css/styles.css` con variables de color y tipografía, clases `.btn`, `.card`, `.section`, Flexbox, Grid y diseño adaptable a móvil |
+| **Home** | `index.html` con banner, navbar, biografía, redes sociales, formulario de contacto, 5 testimonios y footer |
+| **Formulario** | `js/contacto.js`: validación de nombre, apellidos, correo y teléfono, errores bajo cada campo y mensaje de agradecimiento |
+| **Almacenamiento** | Los mensajes válidos se guardan en `localStorage` como un arreglo de objetos |
+| **Catálogo** | `productos.html` y `js/productos.js`: carga con Promesa, 10 tarjetas por página, filtros por categoría (selector) y precio máximo, paginación y sidebar con los 8 atributos |
+| **Datos** | `data/productos.json` con 28 productos en 6 categorías |
+| **Propuesta de valor** | `valor.html` y `js/valor.js`: guía de juguetes seguros por edad y checklist con presupuesto |
+| **Accesibilidad** | Enlace para saltar al contenido, foco visible, etiquetas en los campos, sidebar que se cierra con Escape y respeto al movimiento reducido |
+| **Documentación** | README actualizado y presentación final en `docs/presentacion.pdf` |

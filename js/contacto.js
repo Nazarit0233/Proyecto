@@ -4,7 +4,8 @@
    - Correo: formato válido
    - Teléfono: solo números (7 a 10 dígitos)
    - Descripción: obligatoria
-   Si todo es válido se oculta el formulario y se muestra el mensaje de gracias.
+   Si todo es válido: guarda el mensaje en localStorage (arreglo de objetos),
+   oculta el formulario y muestra el mensaje de gracias.
    ========================================================================== */
 'use strict';
 
@@ -14,6 +15,8 @@ const REGEX_NOMBRE = new RegExp(`^[${LETRAS}]+(?: [${LETRAS}]+)*$`);
 const REGEX_CARACTERES_NO_PERMITIDOS_NOMBRE = new RegExp(`[^${LETRAS} ]`, 'g');
 const REGEX_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const REGEX_NUMEROS = /^\d+$/;
+
+const CLAVE_MENSAJES = 'minimundo_mensajes'; // clave de localStorage
 
 const MAX_NOMBRE = 20;
 const MIN_TELEFONO = 7;
@@ -64,6 +67,31 @@ function validarDescripcion(valor) {
   return valor.trim() === '' ? 'Cuéntanos qué necesitas para tu guardería.' : '';
 }
 
+/* ---------- Almacenamiento local (localStorage) ---------- */
+
+// Devuelve el arreglo de mensajes guardados; si no hay nada o está dañado, un arreglo vacío
+function leerMensajes() {
+  try {
+    const guardado = localStorage.getItem(CLAVE_MENSAJES);
+    const mensajes = guardado ? JSON.parse(guardado) : [];
+    return Array.isArray(mensajes) ? mensajes : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+// Agrega un mensaje al arreglo y lo guarda. Devuelve el total, o null si no se pudo guardar
+function guardarMensaje(mensaje) {
+  try {
+    const mensajes = leerMensajes();
+    mensajes.push(mensaje);
+    localStorage.setItem(CLAVE_MENSAJES, JSON.stringify(mensajes));
+    return mensajes.length;
+  } catch (error) {
+    return null; // almacenamiento bloqueado o lleno: el formulario sigue funcionando
+  }
+}
+
 /* ---------- Campos del formulario ---------- */
 
 const campos = [
@@ -101,6 +129,7 @@ function iniciarFormulario() {
   const formulario = document.getElementById('form-contacto');
   const gracias = document.getElementById('gracias');
   const textoGracias = document.getElementById('gracias-texto');
+  const textoGuardado = document.getElementById('gracias-guardado');
   const botonOtro = document.getElementById('otro-mensaje');
 
   if (!formulario) {
@@ -145,6 +174,20 @@ function iniciarFormulario() {
     }
 
     const nombre = document.getElementById('nombre').value.trim();
+
+    // Guarda el mensaje en el navegador como un objeto dentro de un arreglo
+    const total = guardarMensaje({
+      nombre,
+      apellidos: document.getElementById('apellidos').value.trim(),
+      correo: document.getElementById('correo').value.trim(),
+      telefono: document.getElementById('telefono').value.trim(),
+      descripcion: document.getElementById('descripcion').value.trim(),
+      fecha: new Date().toISOString(),
+    });
+    textoGuardado.textContent = total === null
+      ? 'No pudimos guardar el mensaje en este navegador.'
+      : `Mensajes guardados en este navegador: ${total}.`;
+
     textoGracias.textContent = `Recibimos tu mensaje, ${nombre}, y te responderemos pronto.`;
     formulario.hidden = true;
     gracias.hidden = false;
